@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura Empresarial - Clínica SaludVida</title>
+
+  <style>
+    /* --------- ESTILOS GENERALES --------- */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: url('fondo_clinica_main.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  min-height: 100vh;
+  z-index: 1;
+  position: relative;
+}
+
+main {
+  position: relative;
+  z-index: 10; /* Mantiene el contenido encima del fondo */
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* --------- CABECERA Y MENÚ SUPERIOR --------- */
+header {
+  background-color: rgba(13, 59, 102, 0.96); /* Azul fuerte y opaco */
+  backdrop-filter: none; /* Evita que el blur los esconda */
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 9999; /* MUY IMPORTANTE: asegura que esté por encima del fondo */
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 600;
+  font-size: 1em;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+nav a:hover {
+  background-color: #ffd60a;
+  color: #0d3b66;
+  transform: scale(1.05);
+}
+
+
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1, h2 {
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    section {
+      background-color: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: none;
+    }
+
+    section.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    p, li {
+      line-height: 1.6;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    /* --------- IMÁGENES --------- */
+    img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    /* --------- VISOR DE IMAGEN --------- */
+    /* --------- VISOR DE IMAGEN (NUEVO FUNCIONAL) --------- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 3000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal img {
+  width: 80%;
+  max-width: 1000px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal .close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.modal .close:hover {
+  transform: scale(1.1);
+}
+
+    /* --------- PIE DE PÁGINA --------- */
+    footer {
+      background-color: #0d3b66;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+      font-size: 0.9em;
+    }
+
+    footer span {
+      font-weight: 600;
+      color: #ffd60a;
+    }
+
+    /* --------- ANIMACIÓN DE BIENVENIDA --------- */
+    #intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(13, 59, 102, 0.7), rgba(13, 59, 102, 0.7)),
+              url('fondo_clinica_inicio.jpg') no-repeat center center/cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 3000;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+
+    #intro.fade-out {
+      opacity: 0;
+    }
+
+    .intro-content h1 {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    .intro-content p {
+      max-width: 600px;
+      margin: 15px auto 25px;
+      font-size: 1.1em;
+    }
+
+    .intro-content button {
+      background-color: #ffd60a;
+      color: #0d3b66;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .intro-content button:hover {
+      background-color: #ffcd00;
+      transform: scale(1.05);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 💠 Pantalla de bienvenida -->
+  <div id="intro">
+    <div class="intro-content">
+      <h1>Bienvenido al proyecto de Arquitectura Empresarial</h1>
+      <p>
+        <strong>Clínica SaludVida</strong><br>
+        Exploración de los diagramas, mapas y explicaciones desarrollados bajo los marcos de 
+        <strong>TOGAF</strong> y <strong>ArchiMate</strong>.
+      </p>
+      <button onclick="enterSite()">Entrar al sitio </button>
+    </div>
+  </div>
+
+  <!-- 💠 Contenido principal -->
+  <div id="mainContent" style="display:none;">
+    <header>
+      <h1>Arquitectura Empresarial - Clínica SaludVida</h1>
+      <nav>
+        <a href="#inicio">Inicio</a>
+	<a href="#togaf">Explicación</a>
+        <a href="#archimate">Diagrama ArchiMate</a>
+        <a href="#mapa">Mapa de TI</a>
+        <a href="#conclusiones">Conclusiones</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 🔹 INICIO -->
+      <section id="inicio" class="visible">
+        <h2>Inicio</h2>
+        <p>
+          Bienvenidos al proyecto del Parcial Unidad 2: <strong>Arquitectura Empresarial</strong>
+          de la <em>Clínica SaludVida</em>. Este sitio integra los modelos de
+          <strong>TOGAF</strong>, <strong>ArchiMate</strong> y los principios de
+          <strong>Arquitectura de la Información</strong>, mostrando como el negocio,
+          los sistemas y la infraestructura tecnologica se alinean para mejorar
+          la atención médica y la eficiencia institucional.
+        </p>
+
+      </section>
+<!-- 🔹 EXPLICACIÓN -->
+      <section id="togaf">
+        <h2>Explicación guiada</h2>
+        <p>
+          Esta sesión incluye información a tener en cuenta a la hora de realizar este parcial.
+          La <strong>Sesión</strong>
+        </p>
+
+        <button id="toggleBtn" style="background-color:#0d3b66;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:1em;margin-bottom:15px;">
+          🔽 Mostrar explicación guiada (TOGAF + ArchiMate + Ejemplo)
+        </button>
+
+        <div id="contenidoOculto" style="display:none; background-color:#f9f9f9; padding:20px; border-left:5px solid #0d3b66; border-radius:8px; line-height:1.6;">
+<h3>Explicación guiada</h3>
+
+          <p>
+            Durante esta sesión se realiza un repaso general de los marcos de trabajo y herramientas vistas en el curso 
+            para garantizar que todos los estudiantes comprendan los fundamentos antes de aplicar el parcial.
+          </p>
+
+          <h4>TOGAF (The Open Group Architecture Framework)</h4>
+          <p>
+            Se recuerda su estructura basada en el método <strong>ADM (Architecture Development Method)</strong>,
+            que guía la construcción de una arquitectura empresarial desde la visión inicial hasta la implementación y el mantenimiento.
+            En el caso de la <em>Clínica SaludVida</em>, el enfoque principal se aplicó en las fases:
+          </p>
+          <ul>
+            <li><strong>Fase A:</strong> Definición de la visión de negocio (mejorar la atención médica digital).</li>
+            <li><strong>Fase B:</strong> Identificación de los procesos y servicios clave (gestión de citas, teleconsulta, resultados).</li>
+            <li><strong>Fase C:</strong> Diseño de las aplicaciones soporte (Portal del Paciente, HIS/EMR, LIS).</li>
+            <li><strong>Fase D:</strong> Arquitectura tecnológica (servidores, base de datos, seguridad y red).</li>
+          </ul>
+
+          <h4>ArchiMate</h4>
+          <p>
+            Se utilizó como <strong>lenguaje de modelado</strong> para representar gráficamente las relaciones entre las capas de negocio,
+            aplicación y tecnología. Su propósito fue mostrar cómo los procesos del hospital están soportados por sistemas de información
+            y componentes tecnológicos, facilitando la alineación entre la estrategia y la infraestructura TI.
+          </p>
+
+          <h4>Ejemplo aplicado</h4>
+          <p>
+            La <strong>Clínica SaludVida</strong> fue seleccionada como caso de estudio, integrando los principios de TOGAF y ArchiMate
+            para construir una visión coherente de su arquitectura empresarial. El resultado permitió:
+          </p>
+          <ul>
+            <li>Identificar actores clave y servicios digitales.</li>
+            <li>Representar la estructura lógica mediante diagramas.</li>
+            <li>Diseñar un mapa de TI que respalda la operación clínica y administrativa.</li>
+          </ul>
+
+          <p><em>Esta información se incluye como referencia conceptual del parcial, complementando los diagramas y el sitio web del proyecto.</em></p>
+        </div>
+      </section>
+
+      <!-- 🔹 DIAGRAMA ARCHIMATE -->
+<section id="archimate">
+  <h2>Diagrama ArchiMate</h2>
+  <img src="diagrama_archimate.png" alt="Diagrama ArchiMate - Clínica SaludVida" onclick="openModal('modal1')" />
+  <p>
+    El diagrama ArchiMate representa la estructura empresarial de la Clínica SaludVida en tres capas:
+    <strong>Negocio, Aplicaciones y Tecnología</strong>.
+  </p>
+</section>
+
+<!-- Modal para diagrama -->
+<div id="modal1" class="modal">
+  <span class="close" onclick="closeModal('modal1')">&times;</span>
+  <img src="diagrama_archimate.png" alt="Vista ampliada - Diagrama ArchiMate" />
+</div>
+
+
+
+      <!-- 🔹 MAPA DE TI -->
+<section id="mapa">
+  <h2>Mapa de Arquitectura de TI</h2>
+  <img src="mapa_ti.jpg" alt="Mapa de TI - Clínica SaludVida" onclick="openModal('modal2')" />
+  <p>
+    El mapa de TI detalla la infraestructura tecnológica que soporta los sistemas de la clínica:
+    servidores, bases de datos, redes, seguridad y respaldo en la nube.
+  </p>
+</section>
+
+<!-- Modal para mapa -->
+<div id="modal2" class="modal">
+  <span class="close" onclick="closeModal('modal2')">&times;</span>
+  <img src="mapa_ti.jpg" alt="Vista ampliada - Mapa de TI" />
+</div>
+
+      
+          
+      <!-- 🔹 CONCLUSIONES -->
+      <section id="conclusiones">
+        <h2>Conclusiones</h2>
+        <ul>
+          <li>La alineación entre negocio y TI mejora la eficiencia operativa y la calidad del servicio.</li>
+          <li>La arquitectura propuesta garantiza seguridad, continuidad y respaldo de la información clínica.</li>
+          <li>El uso de TOGAF y ArchiMate facilita la trazabilidad entre procesos y tecnología.</li>
+          <li>Los principios de Arquitectura de la Información fortalecen la organización y navegabilidad del proyecto.</li>
+        </ul>
+      </section>
+
+      <!-- 🔹 REFERENCIAS -->
+      <section id="referencias">
+        <h2>Referencias</h2>
+        <ol>
+          <li>The Open Group. (2021). <em>ArchiMate® 3.2 Specification</em>.</li>
+          <li>The Open Group. (2018). <em>TOGAF® Standard, Version 9.2</em>.</li>
+          <li>ISO/IEC/IEEE 42010:2011. <em>Software and Systems Engineering — Architecture Description</em>.</li>
+          <li>Material del curso - Universidad de Investigación y Desarrollo (UDI).</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>Proyecto desarrollado por <span>Brandon Ibáñez</span> | Arquitectura Empresarial - Clínica SaludVida</p>
+    </footer>
+  </div>
+
+  <!-- 💠 SCRIPT PRINCIPAL -->
+  <script>
+    // ----- FUNCIONES PARA LOS MODALES -----
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.style.display = "flex";
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    // Permite cerrar el modal haciendo clic fuera de la imagen
+    window.addEventListener("click", function(event) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    });
+
+    // ----- FUNCIÓN DE INICIO -----
+    function enterSite() {
+      const intro = document.getElementById("intro");
+      const main = document.getElementById("mainContent");
+      intro.classList.add("fade-out");
+      setTimeout(() => {
+        intro.style.display = "none";
+        main.style.display = "block";
+        main.classList.add("fade-in");
+      }, 800);
+    }
+
+    // ----- MOSTRAR SECCIONES CON TRANSICIÓN -----
+    document.addEventListener("DOMContentLoaded", () => {
+      const sections = document.querySelectorAll("main section");
+      const links = document.querySelectorAll("nav a");
+
+      function hideAllSections() {
+        sections.forEach(sec => sec.classList.remove("visible"));
+      }
+
+      function showSection(id) {
+        hideAllSections();
+        const section = document.querySelector(id);
+        if (section) {
+          section.classList.add("visible");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Mostrar solo "Inicio" al cargar
+      hideAllSections();
+      document.querySelector("#inicio").classList.add("visible");
+
+      // Control de clics en el menú
+      links.forEach(link => {
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          const targetId = link.getAttribute("href");
+          showSection(targetId);
+        });
+      });
+
+      // ----- BOTÓN EXPLICACIÓN GUIADA -----
+      const toggleBtn = document.getElementById("toggleBtn");
+      const contenido = document.getElementById("contenidoOculto");
+      let abierto = false;
+
+      toggleBtn.addEventListener("click", () => {
+        abierto = !abierto;
+        contenido.style.display = abierto ? "block" : "none";
+        toggleBtn.textContent = abierto
+          ? "🔼 Ocultar explicación guiada (TOGAF + ArchiMate + Ejemplo)"
+          : "🔽 Mostrar explicación guiada (TOGAF + ArchiMate + Ejemplo)";
+      });
+    });
+  </script>
+</body>
+</html>
+
